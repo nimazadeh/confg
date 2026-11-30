@@ -1,0 +1,35 @@
+{
+    "graphics_config": {
+        "render_quality": "LOW",
+        "fps_mode": "EXTREME",
+        "shadow_quality": "OFF",
+        "texture_quality": "LOW",
+        "particle_quality": "LOW",
+        "anti_aliasing": "OFF",
+        "bloom": false,
+        "dynamic_resolution": true,
+        "resolution_scale": 75
+    },
+    "performance_config": {
+        "cpu_priority": "HIGH",
+        "gpu_optimization": "PERFORMANCE",
+        "ram_cleanup_interval": 180,
+        "thermal_throttling": "AGGRESSIVE",
+        "background_processes": "MINIMAL",
+        "texture_streaming": "DISABLED",
+        "preload_assets": false
+    },
+    "network_config": {
+        "packet_priority": "HIGH",
+        "buffer_size": 8192,
+        "tcp_optimization": "GAMING",
+        "udp_optimization": true,
+        "network_prediction": "ENABLED"
+    },
+    "device_specific": {
+        "model": "Infinix_GT20_Pro",
+        "gpu_freq_lock": "MAX",
+        "cpu_cores_gaming": [4,5,6,7],
+        "thermal_profile": "GAMING"
+    }
+}

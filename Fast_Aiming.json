@@ -1,0 +1,32 @@
+{
+  "controls": {
+    "sensitivity": 8,
+    "acceleration": 2,
+    "deadzone": 0.1
+  },
+  "aim_assist": {
+    "enabled": true,
+    "strength": 0.8,
+    "slowdown": {
+      "enabled": true,
+      "strength": 0.5,
+      "delay": 0.2,
+      "transition": 0.1,
+      "recovery": 0.1,
+      "max_speed": 0.5,
+      "min_speed": 0.1,
+      "max_distance": 10,
+      "min_distance": 2,
+      "max_angle": 45,
+      "min_angle": 10,
+      "max_fov": 999,
+      "min_fov": 30,
+      "max_sensitivity": 10,
+      "min_sensitivity": 5,
+      "max_acceleration": 5,
+      "min_acceleration": 1,
+      "max_deadzone": 0.2,
+      "min_deadzone": 0.05
+    }
+  }
+}

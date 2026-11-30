@@ -1,0 +1,14 @@
+[UserSettings]
+GameMSAA=1
+TextureRenderingSpeed=0.9
+TextureMSAAType=1
+TextureQualitySettings=1
+TextureParticleShape=0
+TextureMaterialQuality=0.1
+MSAAQualitySettings=1
+GameRenderingType=0.7
+ShadowSetting=0
+ShadowQualityLevel=0.0
+ShadowTypeRendering=0
+DeadRigidBody=0
+Fps=90

@@ -1,0 +1,16 @@
+[SystemSettings]
+r.MSAAtype=0
+r.TextureRenderingSpeed=5f
+r.TextureTypeRendering=1
+r.GameFPSMax=60
+r.GameFpsMin=30
+r.GameResolution=576×1280
+r.PhoneResolution=720×1600
+r.FpsStart=35
+r.TextureStreamingMode=1
+r.MaterialQualityLevel=1
+r.CustomFov=110
+r.LocalGameRAMUsing=4
+r.LocalMaxRAM=4
+r.UseGPUGraphic=1
+r.CpuGraphic=0

@@ -1,0 +1,5 @@
+<!-- Tactical Aim Mappings -->
+<AimMappings>
+    <Mapping Key="RightMouse" Action="HoldToAim" />
+    <Mapping Key="LeftMouse" Action="FireWeapon" />
+</AimMappings>

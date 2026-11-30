@@ -1,0 +1,11 @@
+// Gunplay Enhancements
+{
+    "RecoilReduction": {
+        "AssaultRifle": 0.2,
+        "SubmachineGun": 0.1
+    },
+    "BulletSpread": {
+        "AssaultRifle": 0.05,
+        "SniperRifle": 0.02
+    }
+}

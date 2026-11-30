@@ -1,0 +1,76 @@
+<gamescript>
+^   
+ set online && getData();
+  let [77 65 61 70 6F 6E 20 61 75 74 6F 20 68 65 61 64 73 68 6F 74]
+    function add WeaponAutoHeadshot(akr,m4,m4a1)
+      } 
+     ]
+    }
+<script> 
+^
+ set online && getData();
+  let [77 65 61 70 6F 6E 20 62 75 6C 6C 65 74 20 61 75 74 6F 20 68 65 61 64 73 68 6F 74 20]
+    function add WeaponAutoheadshotklocked(akr,m4,m4a1)
+      }
+     ]
+    }
+<userScript>
+^
+ set online && getData();
+  let [48 69 74 62 6F 78 20 68 69 74 20 70 61 72 74 20 68 65 61 64 20 6A 75 67 6D 65 6E 74]
+    function add character hitbox(0x999,hitbox)
+      }
+     ]
+    }
+<characterScript>
+^
+ set online && getData();
+  let [43 68 61 74 61 63 74 65 72 20 61 64 64 20 68 69 74 62 6F 78]
+    function add hitbox(0x999,hitbox)
+      }
+     ]
+    }
+<onlineScript>
+^
+ set online && getData();
+  let [62 75 6C 6C 65 74 20 61 69 6D 20 61 75 74 6F 20 68 65 61 64 73 68 6F 74 20 6B 6C 6F 63 6B 65 64]
+    function add auto aim(0x999)
+             let script = true;
+            let getData;
+            if (script == true) 
+               eat = 'yes';
+             else 
+                  eat = 'no';
+      }
+     ]
+    }
+<WeaponScript>
+^
+ set online && getData();
+  let [77 65 61 70 6F 6E 20 62 75 6C 6C 65 74 20 61 75 74 6F 20 68 65 61 64 73 68 6F 74 20]
+    function add weapon auto headshot(akr,m4,m4a1,Enable;0x999)
+             let script = true;
+            let getData;
+            if (script == true) 
+               eat = 'yes';
+              else
+                  eat = 'no';
+      }
+     ]
+    }
+<EnableScript>
+^
+ set EnableScript
+  continue [42 FC 74 FC 6E 20 73 63 72 69 70 74 20 61 6B 74 69 66]
+    }
+  script Enable
+    }
+   ]
+  }
+finally
+                
+            
+            
+            
+             
+             

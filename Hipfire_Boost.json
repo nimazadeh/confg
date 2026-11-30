@@ -1,0 +1,15 @@
+{
+  "hipfire_boost": {
+    "settings": {
+      "sensitivity": 8,
+      "acceleration": 2,
+      "aim_assist": true,
+      "aim_assist_strength": 999,
+      "aim_assist_fov": 999,
+      "aim_assist_range": 999,
+      "aim_assist_snap": true,
+      "aim_assist_snap_strength": 0.8,
+      "aim_assist_snap_delay": 0.1
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Shot Placement Data
+Weapons:
+    - Type: "SniperRifle"
+      HeadshotMultiplier: 2.5
+      BodyMultiplier: 1.0

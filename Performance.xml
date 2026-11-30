@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>SystemConfiguration</key>
+    <dict>
+        <key>CPUBoost</key>
+        <integer>1</integer>
+        <key>GPUPerformance</key>
+        <string>maximum</string>
+        <key>ThermalThrottling</key>
+        <false/>
+        <key>RAMManagement</key>
+        <dict>
+            <key>ActiveMemoryLimit</key>
+            <integer>7168</integer>
+            <key>PageableMemoryLimit</key>
+            <integer>2048</integer>
+            <key>CompressedMemory</key>
+            <true/>
+        </dict>
+        <key>PowerManagement</key>
+        <dict>
+            <key>HighPerformanceMode</key>
+            <true/>
+            <key>DynamicClockSpeed</key>
+            <true/>
+            <key>ThermalProfile</key>
+            <string>aggressive</string>
+        </dict>
+    </dict>
+    
+    <key>GraphicsOptimization</key>
+    <dict>
+        <key>MetalAPI</key>
+        <dict>
+            <key>PriorityLevel</key>
+            <string>high</string>
+            <key>FrameBuffering</key>
+            <integer>2</integer>
+            <key>TripleBuffering</key>
+            <false/>
+        </dict>
+        <key>DisplaySettings</key>
+        <dict>
+            <key>RefreshRate</key>
+            <integer>120</integer>
+            <key>AdaptiveSync</key>
+            <true/>
+            <key>ForceGPURendering</key>
+            <true/>
+        </dict>
+    </dict>
+
+    <key>NetworkOptimization</key>
+    <dict>
+        <key>TCPOptimization</key>
+        <true/>
+        <key>NetworkPriority</key>
+        <string>gaming</string>
+        <key>BufferSize</key>
+        <integer>65536</integer>
+        <key>QoSEnabled</key>
+        <true/>
+    </dict>
+
+    <key>A18Specific</key>
+    <dict>
+        <key>PerformanceCore</key>
+        <string>maximum</string>
+        <key>EfficiencyCore</key>
+        <string>balanced</string>
+        <key>NPUPriority</key>
+        <string>high</string>
+        <key>ThermalDesignPower</key>
+        <integer>35</integer>
+    </dict>
+</dict>
+</plist>

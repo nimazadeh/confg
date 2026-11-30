@@ -1,0 +1,9 @@
+{
+  "touch_response": {
+    "sensitivity": 8,
+    "acceleration": 2,
+    "deadzone": 0.1,
+    "aim_assist": true,
+    "gyro_controls": false
+  }
+}

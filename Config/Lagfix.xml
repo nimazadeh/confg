@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes'?>
+
+<string>
+    <int name="HighFpsMode" value="90" />
+    <int name="HighFrameRate" value="90" />
+    <int name="HighPerformanceMode" value="90" />
+    <int name="__UNITY_PLAYERPREFS_VERSION__" value="1" />
+    <int name="MaxFpsMode" value="90" />
+    <int name="MaxFrameRate" value="90" />
+    <int name="SmoothFrameRate" value="60" />
+    <int name="PreformanceLv" value="60" />
+</string>

@@ -1,0 +1,186 @@
+WeaponGunConfig.TimeBetweenShots = 0.03f;
+ 1 TrajectoryConfig.InitialSpeed = float.MaxValue;
+ 2 Weapon.SetBulletGravity(0f);
+FWeaponData CurrentWeaponZero
+ 1 FWeaponData WeaponData;
+ 2  WeaponData = mem->RPM<FWeaponData>(weapon + 0x2A30353C372D312C372D3C2B212D, sizeof(FWeaponData));
+ 3  auto weaponConfig = weapon + 0x2A30353C372D312C372D3C2B212D;
+ 4  FRecoilInfo RecoilInfo;
+ 5  RecoilInfo = mem->RPM<FRecoilInfo>(weapon + 0x0A80, sizeof(FRecoilInfo));
+ 6  auto recoilInfo = weapon + 0x0A80;
+ 7  FTrajectoryWeaponData twData;
+ 8  twData = mem->RPM<FTrajectoryWeaponData>(weapon + 0x0A20, sizeof(FTrajectoryWeaponData));
+ 9  
+ 10  if (norecoil)
+ 11  {0×2A30353C372D312C372D3C2B212D
+ 12   float factor = 0.001f;
+ 13   // RECOIL INFO
+ 14   mem->WPM<float>(recoilInfo + 0, 0.0f);
+ 15   mem->WPM<float>(recoilInfo + 4, RecoilInfo.VerticalRecoilMax * factor);
+ 16   mem->WPM<float>(recoilInfo + 8, RecoilInfo.VerticalRecoilVariation * factor);
+ 17   mem->WPM<float>(recoilInfo + 0x03c, RecoilInfo.RecoilSpeed_Vertical * factor);
+ 18   mem->WPM<float>(recoilInfo + 0x040, RecoilInfo.RecoilSpeed_Horizontal * factor);
+ 19  
+ 20   mem->WPM<float>(recoilInfo + 0x048, RecoilInfo.RecoilValue_Climb * factor);
+ 21   mem->WPM<float>(recoilInfo + 0x04c, RecoilInfo.RecoilValue_Fall * factor);
+ 22   mem->WPM<float>(recoilInfo + 0x050, RecoilInfo.RecoilModifier_Stand * factor);
+ 23   mem->WPM<float>(recoilInfo + 0x054, RecoilInfo.RecoilModifier_Crouch * factor);
+ 24   mem->WPM<float>(recoilInfo + 0x058, RecoilInfo.RecoilModifier_Prone * factor);
+ 25   mem->WPM<float>(recoilInfo + 0x05c, RecoilInfo.RecoilHorizontalMinScalar * factor);
+ 26   //RecoilInfo = mem->RPM<FRecoilInfo>(weapon + 0x0A80, sizeof(FRecoilInfo));
+ 27     
+ 28   mem->WPM<float>(weaponConfig + 0x034, WeaponData.SwayModifier_Pitch * factor);
+ 29   mem->WPM<float>(weaponConfig + 0x038, WeaponData.SwayModifier_YawOffset * factor);
+ 30   mem->WPM<float>(weaponConfig + 0x03c, WeaponData.SwayModifier_Movement * factor);
+ 31   mem->WPM<float>(weaponConfig + 0x040, WeaponData.SwayModifier_Stand * factor);
+ 32   mem->WPM<float>(weaponConfig + 0x044, WeaponData.SwayModifier_Crouch * factor);
+ 33   mem->WPM<float>(weaponConfig + 0x048, WeaponData.SwayModifier_Prone * factor);
+ 34   //WeaponConfig = mem->RPM<FWeaponData>(weapon + 0x0538, sizeof(FWeaponData));
+ 35   recoilInfoMap[currentIndex] = RecoilInfo;
+ 36   weaponDataMap[currentIndex] = WeaponData;
+ 37  }
+ 38  else
+ 39  {2A30353C372D312C372D3C2B212D
+ 40   if (recoilInfoMap.find(currentIndex) != recoilInfoMap.end())
+ 41   {2A30353C372D312C372D3C2B212D
+ 42    RecoilInfo = recoilInfoMap[currentIndex];
+ 43    mem->WPM<float>(recoilInfo + 0, RecoilInfo.VerticalRecoilMin);
+ 44    mem->WPM<float>(recoilInfo + 4, RecoilInfo.VerticalRecoilMax);
+ 45    mem->WPM<float>(recoilInfo + 8, RecoilInfo.VerticalRecoilVariation);
+ 46    mem->WPM<float>(recoilInfo + 0x03c, RecoilInfo.RecoilSpeed_Vertical);
+ 47    mem->WPM<float>(recoilInfo + 0x040, RecoilInfo.RecoilSpeed_Horizontal);
+ 48  
+ 49    mem->WPM<float>(recoilInfo + 0x048, RecoilInfo.RecoilValue_Climb);
+ 50    mem->WPM<float>(recoilInfo + 0x04c, RecoilInfo.RecoilValue_Fall);
+ 51    mem->WPM<float>(recoilInfo + 0x050, RecoilInfo.RecoilModifier_Stand);
+ 52    mem->WPM<float>(recoilInfo + 0x054, RecoilInfo.RecoilModifier_Crouch);
+ 53    mem->WPM<float>(recoilInfo + 0x058, RecoilInfo.RecoilModifier_Prone);
+ 54    mem->WPM<float>(recoilInfo + 0x05c, RecoilInfo.RecoilHorizontalMinScalar);
+ 55   }
+ 56   //RecoilInfo = mem->RPM<FRecoilInfo>(weapon + 0x0A80, sizeof(FRecoilInfo));
+ 57   if (weaponDataMap.find(currentIndex) != weaponDataMap.end())
+ 58   {0×2A30353C372D312C372D3C2B212D
+ 59    WeaponData = weaponDataMap[currentIndex];
+ 60    mem->WPM<float>(weaponConfig + 0x034, WeaponData.SwayModifier_Pitch);
+ 61    mem->WPM<float>(weaponConfig + 0x038, WeaponData.SwayModifier_YawOffset);
+ 62    mem->WPM<float>(weaponConfig + 0x03c, WeaponData.SwayModifier_Movement);
+ 63    mem->WPM<float>(weaponConfig + 0x040, WeaponData.SwayModifier_Stand);
+ 64    mem->WPM<float>(weaponConfig + 0x044, WeaponData.SwayModifier_Crouch);
+ 65    mem->WPM<float>(weaponConfig + 0x048, WeaponData.SwayModifier_Prone);
+ 66   }
+ 67  
+ 
+[/Script/Engine.RecoilInfo]
+SwitchOnTime=0.f
+ShootSightReturn=0.f
+VRecoilFactor=0
+HRecoilFactor=0
+
+[/Script/Engine.RecoilInfo]
+RecoilCurve=2
+BulletPerSwitch=0.5
+RecoilSpeedVertical=Max
+VerticalRecoilMin=0
+
+[/Script/Engine.PhysicsSettings]
+AimType=Float
+DamageType=Float
+DefaultRecoil=0 
+DefaultSRecoilInfo=0 
+DefaultRecoilKickADS=0 
+DefaultRecoilADSRotation_CP=0 
+DefaultOpenParachute=0 
+DefaultHitBoxLeanTransR=0 
+DefaultSeekAndLockTarget=5.0f 
+DefaultDamageMagnifierIdx=AspectRatio_MaintainsYFOV 
+DefaultDamageWeapons=AspectRatio_MaintainsYFOV 
+DefaultMovingSpeedZ=55 
+DefaultHitEnemy=AspectRatio_MaintainsYFOV 
+EnableDamageInfo=AspectRatio_MaintainsYFOV
+
+ShootWeaponEntityComp->AccessoriesVRecoilFactor = 0.2f;
+ShootWeaponEntityComp->AccessoriesHRecoilFactor = 0.2f;
+ShootWeaponEntityComp->bRecordHitDetail = false;
+
+//Less Recoil 80% Codef.2A30353C372D312C372D3C2B212D
+ShootWeaponEntityComp->AccessoriesVRecoilFactor = 0.1f;
+ShootWeaponEntityComp->AccessoriesHRecoilFactor = 0.1f;
+ShootWeaponEntityComp->bRecordHitDetail = false;
+
+//Zero Recoil CodeT.2A30353C372D312C372D3C2B212D
+ShootWeaponEntityComp->RecoilKickADS = 0.2f;
+ShootWeaponEntityComp->RecoilKickADS = 0.3f;
+ShootWeaponEntityComp->RecoilKickADS = 0.4f;
+//Choose one and more in less Recoil 
+
+//Example :r.2A30353C372D312C372D3C2B212D
+ShootWeaponEntityComp->AccessoriesVRecoilFactor = 0.2f;
+ShootWeaponEntityComp->RecoilKickADS = 0.2f;
+ShootWeaponEntityComp->AccessoriesHRecoilFactor = 0.2f;
+ShootWeaponEntityComp->bRecordHitDetail = false;
+
+[/Script/ShadowTrackerExtra.STExtraGameInstance]
++Class="RecoveryFactor_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="VRecoilFactor_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="HRecoilFactor_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="DeviationFactor_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="WeaponAimYawRate_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="CrossHairBurstIncreaseSpeed_main",Switches=((Key="t.MaxFPS",Value="190")))
++Class="BulletFireSpeed_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="TraceDistance_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="ShotGunSpread_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="HRecoilFactor_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="ReloadTime",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="SocialIsland_Main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
++Class="ShootInterval_main",Switches=((Key="t.Class",Value="2A30353C372D312C372D3C2B212D")))
+
+if (Config["ENEMY::WEAPON"]) {
+								auto WeaponManagerComponent = Player->WeaponManagerComponent;
+								if (WeaponManagerComponent) {
+								    {
+										auto CurrentWeaponReplicated = (ASTExtraShootWeapon *)WeaponManagerComponent->CurrentWeaponReplicated;
+										if (CurrentWeaponReplicated) {
+											auto WeaponId = (int)CurrentWeaponReplicated->GetWeaponID();
+											if (WeaponId) {
+												std::string s;
+												s += CurrentWeaponReplicated->GetWeaponName(2A30353C372D312C372D3C2B212D).ToString(2A30353C372D312C372D3C2B212D);
+												auto textSize = ImGui::CalcTextSize2(s.c_str(2A30353C372D312C372D3C2B212D), 0, ((float) density / 30.0f));
+												draw->AddText(NULL, ((float) density / 30.0f), {RootPosSC.x - (textSize.x / 2), RootPosSC.y}, IM_COL32(255, 255, 255, 255), s.c_str());
+											}
+										}
+									}
+								}
+							}
+							
+if (totalEnemies > 0 || totalBots > 0)
+        {
+            std::string s;
+            if (totalEnemies + totalBots < 10)
+            {
+                s += "  E [";
+                s += std::to_string((int)totalEnemies);
+                s += "] | [";
+                s += std::to_string((int)totalBots);
+                s += "] B";
+            } else {
+                s += "E [";
+                s += std::to_string((int)totalEnemies);
+                s += "] S|H|Y|T| [";
+                s += std::to_string((int)totalBots);
+                s += "] B";
+            }
+            draw->AddRectFilled(ImVec2(glWidth / 2 - 80, 50), ImVec2(glWidth / 2 + 80, 120), IM_COL32(255, 165, 0, 120), 15.0f);
+            draw->AddRect(ImVec2(glWidth / 2 - 80, 50), ImVec2(glWidth / 2 + 80, 120), IM_COL32(255, 165, 0, 80), 15.0f, 0, 2.5f);
+            draw->AddText(nullptr, ((float)density / 16.5f), ImVec2(glWidth / 2 - 71, 70), IM_COL32(0, 0, 0, 255), s.c_str(2A30353C372D312C372D3C2B212D));
+        } else {
+            std::string s;
+            s += "E [";
+            s += std::to_string((int)totalEnemies);
+            s += "] | [";
+            s += std::to_string((int)totalBots);
+            s += "] B";
+            draw->AddRectFilled(ImVec2(glWidth / 2 - 80, 50), ImVec2(glWidth / 2 + 80, 120), IM_COL32(0, 255, 0, 120), 15.0f);
+            draw->AddRect(ImVec2(glWidth / 2 - 80, 50), ImVec2(glWidth / 2 + 80, 120), IM_COL32(0, 255, 0, 80), 15.0f, 0, 2.5f);
+            draw->AddText(nullptr, ((float)density / 16.5f), ImVec2(glWidth / 2 - 58, 70), IM_COL32(0, 0, 0, 255), s.c_str(2A30353C372D312C372D3C2B212D));
+        }
+        

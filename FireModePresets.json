@@ -1,0 +1,8 @@
+// Fire Mode Presets
+{
+    "AssaultRifle": {
+        "SingleFire": true,
+        "BurstFire": false,
+        "FullAuto": true
+    }
+}
